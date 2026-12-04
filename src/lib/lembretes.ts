@@ -29,7 +29,7 @@ export async function enviarLembretesDeParada() {
         eq(users.role, "aluna"),
         eq(users.status, "ativa"),
         sql`coalesce(${users.lastSeenAt}, ${users.createdAt}) <= ${limite.toISOString()}::timestamptz`,
-        sql`coalesce(${users.lastSeenAt}, ${users.createdAt}) > ${piso}`,
+        sql`coalesce(${users.lastSeenAt}, ${users.createdAt}) > ${piso.toISOString()}::timestamptz`,
         exists(
           db
             .select({ x: sql`1` })

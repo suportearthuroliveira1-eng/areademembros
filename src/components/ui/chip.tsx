@@ -8,7 +8,7 @@ const estilo = cva("inline-flex h-6 items-center gap-1 whitespace-nowrap rounded
       andamento: "bg-acao-clara text-acao-escura",
       concluida: "bg-conquista-clara text-conquista-escura",
       trancada: "bg-linha text-suave",
-      pendente: "bg-alerta-clara text-alerta",
+      pendente: "bg-alerta-clara text-[#8f3f1d]",
       neutro: "bg-linha text-texto",
       escuro: "bg-black/55 text-white backdrop-blur-sm",
       acao: "bg-acao text-white",
