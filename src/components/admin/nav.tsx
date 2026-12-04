@@ -76,10 +76,11 @@ function Rodape({ nome, papel }: { nome: string; papel: string }) {
         <ExternalLink className="size-5" />
         Ver a área da aluna
       </Link>
-      <Link href="/sair" prefetch={false} className="flex h-11 items-center gap-3 rounded-botao px-3 text-apoio font-bold text-suave hover:bg-fundo hover:text-texto">
+      {/* rota que apaga o cookie: precisa ser navegação completa */}
+      <a href="/sair" className="flex h-11 items-center gap-3 rounded-botao px-3 text-apoio font-bold text-suave hover:bg-fundo hover:text-texto">
         <LogOut className="size-5" />
         Sair
-      </Link>
+      </a>
     </div>
   );
 }

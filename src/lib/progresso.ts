@@ -39,7 +39,7 @@ export async function salvarProgresso(
         positionSec: posicao,
         percent: sql`greatest(${lessonProgress.percent}, ${percent})`,
         completed: sql`${lessonProgress.completed} or ${conclui}`,
-        completedAt: sql`coalesce(${lessonProgress.completedAt}, ${conclui ? agora : null})`,
+        completedAt: sql`coalesce(${lessonProgress.completedAt}, ${conclui ? agora.toISOString() : null}::timestamptz)`,
         updatedAt: agora,
       },
     });
@@ -66,7 +66,7 @@ export async function concluirAula(user: Aluna, lessonId: string, opts: { contaC
     .values({ userId: user.id, lessonId, percent: 100, completed: true, completedAt: agora, updatedAt: agora })
     .onConflictDoUpdate({
       target: [lessonProgress.userId, lessonProgress.lessonId],
-      set: { completed: true, percent: 100, completedAt: sql`coalesce(${lessonProgress.completedAt}, ${agora})`, updatedAt: agora },
+      set: { completed: true, percent: 100, completedAt: sql`coalesce(${lessonProgress.completedAt}, ${agora.toISOString()}::timestamptz)`, updatedAt: agora },
     });
   if (opts.contaComoEstudo !== false) await marcarDiaDeEstudo(user.id);
   return avaliarMarcos(user);

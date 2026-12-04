@@ -365,6 +365,11 @@ async function main() {
   await regra("4", { tipo: "apos_modulo", moduloId: mod("3").id });
   await regra("5", { tipo: "apos_modulo", moduloId: mod("4").id });
   for (const n of ["P1", "O1"]) await regra(n, { tipo: "apos_modulo", moduloId: mod("5").id });
+  for (const t of ["P", "O"]) {
+    for (let i = 2; i <= 5; i++) await regra(`${t}${i}`, { tipo: "apos_modulo", moduloId: mod(`${t}${i - 1}`).id });
+  }
+  await regra("6", { tipo: "apos_modulo", moduloId: mod("5").id });
+  await regra("B1", { tipo: "apos_modulo", moduloId: mod("2").id });
   await regra("7", { tipo: "tarefa", tarefaId: tarefaPorModulo.get("6")!.id });
   await regra("B2", { tipo: "dias", dias: 7 });
 

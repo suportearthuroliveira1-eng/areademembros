@@ -33,8 +33,10 @@ export default async function LayoutAdmin({ children }: { children: React.ReactN
       .innerJoin(tasks, eq(tasks.id, taskSubmissions.taskId))
       .where(and(eq(taskSubmissions.status, "enviada"), eq(tasks.needsApproval, true))),
   ]);
-  const itens: ItemNav[] = MENU.filter((m) => pode(eu.role, m.area)).map(({ area: _area, ...m }) => ({
-    ...m,
+  const itens: ItemNav[] = MENU.filter((m) => pode(eu.role, m.area)).map((m) => ({
+    href: m.href,
+    texto: m.texto,
+    icone: m.icone,
     contador: m.href === "/admin/tarefas" && pode(eu.role, "revisao") ? fila.n : undefined,
   }));
   return (

@@ -30,7 +30,11 @@ const PADRAO: Config = {
 export const getConfig = cache(async (): Promise<Config> => {
   const linhas = await db.select().from(settings);
   const mapa = Object.fromEntries(linhas.map((l) => [l.key, l.value])) as Partial<Config>;
-  return { ...PADRAO, ...mapa, segredos: { ...PADRAO.segredos, ...(mapa.segredos ?? {}) } };
+  const cfg = { ...PADRAO, ...mapa, segredos: { ...PADRAO.segredos, ...(mapa.segredos ?? {}) } };
+  // o banco pode devolver número pra um texto só com dígitos (ex.: o WhatsApp)
+  cfg.whatsapp = String(cfg.whatsapp ?? "");
+  cfg.nome = String(cfg.nome ?? "SDM");
+  return cfg;
 });
 
 export async function salvarConfig(parcial: Partial<Config>) {

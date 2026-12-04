@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { MessageCircle, PauseCircle } from "lucide-react";
 import { Botao } from "@/components/ui/botao";
 import { getConfig } from "@/lib/config";
@@ -28,9 +27,7 @@ export default async function AcessoPausado() {
         </a>
       </Botao>
       <Botao asChild variante="texto" tamanho="medio" className="mt-2">
-        <Link href="/sair" prefetch={false}>
-          Entrar com outro e-mail
-        </Link>
+        <a href="/sair">Entrar com outro e-mail</a>
       </Botao>
     </div>
   );

@@ -5,7 +5,7 @@ import { diasDesde } from "@/lib/utils";
 import { ultimaAtividade } from "@/lib/atividade";
 
 /** Depois do login: manda direto pra aula onde ela parou. */
-export async function GET() {
+export default async function Continuar() {
   const v = await exigirAluna();
   if (v.equipe) redirect("/admin");
   if (!v.usuario.onboardedAt) redirect("/boas-vindas");

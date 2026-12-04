@@ -1,5 +1,17 @@
 import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
+
+// Ensina o tailwind-merge que text-corpo, text-apoio etc. são TAMANHOS de fonte
+// (senão ele acha que são cores e apaga o text-white dos botões).
+const twMerge = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      "font-size": [{ text: ["display", "titulo", "subtitulo", "corpo", "apoio", "legenda"] }],
+      shadow: [{ shadow: ["leve"] }],
+      rounded: [{ rounded: ["card", "botao"] }],
+    },
+  },
+});
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
