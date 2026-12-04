@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@theme {
+  /* Cores (seção 6 do documento) */
+  --color-fundo: #faf7f2;
+  --color-superficie: #ffffff;
+  --color-linha: #ede7dd;
+  --color-linha-forte: #d9d0c1;
+  --color-texto: #1c1a17;
+  --color-suave: #6b645b;
+  --color-acao: #0f5c4a;
+  --color-acao-escura: #0a4537;
+  --color-acao-clara: #e3efea;
+  --color-conquista: #c8a15a;
+  --color-conquista-escura: #7a5c22;
+  --color-conquista-clara: #f6eedd;
+  --color-alerta: #b4532a;
+  --color-alerta-clara: #f8ebe4;
+  --color-player: #121110;
+
+  /* Tipografia */
+  --font-titulo: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-display: 32px;
+  --text-display--line-height: 38px;
+  --text-titulo: 24px;
+  --text-titulo--line-height: 30px;
+  --text-subtitulo: 20px;
+  --text-subtitulo--line-height: 28px;
+  --text-corpo: 16px;
+  --text-corpo--line-height: 24px;
+  --text-apoio: 14px;
+  --text-apoio--line-height: 20px;
+  --text-legenda: 12px;
+  --text-legenda--line-height: 16px;
+
+  /* Medidas */
+  --radius-card: 16px;
+  --radius-botao: 12px;
+  --shadow-leve: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px rgb(0 0 0 / 0.06);
+
+  --ease-saida: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-encher: encher 600ms var(--ease-saida) both;
+  --animate-pulsar: pulsar 1.4s ease-in-out infinite;
+  --animate-subir: subir 220ms var(--ease-saida) both;
+  --animate-descer: descer 220ms var(--ease-saida) both;
+  --animate-surgir: surgir 200ms ease-out both;
+  --animate-lado: lado 220ms var(--ease-saida) both;
+  --animate-selo: selo 1.5s var(--ease-saida) both;
+  --animate-brilho: brilho 1.5s ease-out both;
+}
+
+@keyframes encher {
+  from {
+    width: 0;
+  }
+}
+@keyframes pulsar {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+@keyframes subir {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes descer {
+  from {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+}
+@keyframes surgir {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes lado {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes selo {
+  0% {
+    transform: scale(0.4) rotate(-12deg);
+    opacity: 0;
+  }
+  35% {
+    transform: scale(1.08) rotate(3deg);
+    opacity: 1;
+  }
+  55% {
+    transform: scale(0.97) rotate(-1deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+@keyframes brilho {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: 80px;
+  }
+  body {
+    background: var(--color-fundo);
+    color: var(--color-texto);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 24px;
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titulo);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  /* Foco visível de 3 px no teclado */
+  :focus-visible {
+    outline: 3px solid var(--color-acao);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  button,
+  [role="button"],
+  a {
+    touch-action: manipulation;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+  input,
+  textarea,
+  select {
+    font-size: 16px; /* evita o zoom do iPhone */
+  }
+  ::selection {
+    background: var(--color-acao-clara);
+  }
+}
+
+@utility num {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility sem-barra {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Texto que vem do editor do admin */
+.texto-rico {
+  max-width: 680px;
+  font-size: 16px;
+  line-height: 26px;
+}
+.texto-rico > * + * {
+  margin-top: 12px;
+}
+.texto-rico h2,
+.texto-rico h3 {
+  font-size: 20px;
+  line-height: 28px;
+  margin-top: 24px;
+}
+.texto-rico ul {
+  list-style: disc;
+  padding-left: 22px;
+}
+.texto-rico ol {
+  list-style: decimal;
+  padding-left: 22px;
+}
+.texto-rico li + li {
+  margin-top: 4px;
+}
+.texto-rico a {
+  color: var(--color-acao);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.texto-rico blockquote {
+  border-left: 3px solid var(--color-conquista);
+  padding-left: 16px;
+  color: var(--color-suave);
+}
+
+/* Respeita "reduzir movimento" */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
